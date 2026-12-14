@@ -1,5 +1,8 @@
 # ScamShield India — Scam Message & Link Checker
 
+**Live Demo:** https://scamshield-india-81cg.onrender.com  
+**API Docs:** https://scamshield-india-81cg.onrender.com/docs
+
 ScamShield India is an explainable, privacy-first web application where anyone can paste a suspicious SMS, WhatsApp forward, email, or link and receive a plain-language verdict (**Looks safe, stay careful** / **Suspicious** / **Likely scam**) with highlighted red-flag phrases, safe defanged link analysis, and immediate next-step advice.
 
 It is specifically tuned for fraud patterns common in India: fake bank KYC/PAN alerts, UPI QR/collect-request refund tricks, electricity disconnection threats, fake India Post/customs parcels, "digital arrest" threats, and paid internship or Telegram task scams across **English, Hindi (Devanagari), and Hinglish**.
@@ -133,7 +136,7 @@ npm run build
 ## Free-Tier Deployment Guide
 
 - **Single-service (Railway / Render / Fly.io):** Deploy the root [Dockerfile](Dockerfile) directly — it builds the React UI and serves both the UI and FastAPI `/api/*` endpoints from port `8000`.
-- **Split deployment:** Deploy `backend/Dockerfile` to Render/Railway/Fly.io (with `CORS_ORIGINS` set to your frontend URL) and deploy `frontend/` (`npm run build`, `dist/`) to Vercel, Netlify, or Cloudflare Pages with `VITE_API_BASE_URL` pointing to your backend URL.
+- **Split deployment:** Deploy `backend/Dockerfile` to Render/Railway/Fly.io (with `CORS_ORIGINS` set to your frontend URL) and deploy `frontend/` (`npm run build`, `dist/`) to Vercel, Netlify, or Cloudflare Pages with `VITE_API_BASE_URL` pointing to your deployed backend URL.
 
 ---
 
