@@ -1,0 +1,246 @@
+# ScamShield India Rule Definitions
+# Rules target Indian scam tactics across English, Hindi (Devanagari), and Hinglish.
+# Weights and internal thresholds are NOT exposed via the public API.
+
+rules:
+  # ---------------------------------------------------------------------------
+  # 1. Urgency & Threats
+  # ---------------------------------------------------------------------------
+  - id: urgency_account_block
+    category: urgency_threat
+    weight: 18
+    severity: high
+    title: "Urgent threat to block or freeze your account"
+    explanation: "Scammers create panic by claiming your bank account, card, or SIM will be blocked today unless you act immediately."
+    advice: "Never rush because of a message. Open your bank's official app directly to check your account status."
+    patterns:
+      - '\b(?:account|a/c|ac|card|netbanking|mobile banking|wallet|upi|sim)\b[^.!?\n]{0,45}\b(?:blocked|suspended|frozen|deactivated|closed|terminated|band\s*ho|band\s*kar|freeze)\b'
+      - '\b(?:will be|has been|getting|about to be)\s+(?:blocked|suspended|deactivated|frozen|closed)\b'
+      - '\b(?:within|in)\s+(?:2|4|6|12|24|48)\s*(?:hours?|hrs?|ghante)\b'
+      - '\b(?:last warning|final notice|immediate action|act immediately|urgent notice|aakhri chetavni|turant)\b'
+      - 'खाता\s*(?:बंद|ब्लॉक|फ्रीज|सस्पेंड)'
+      - '(?:24|12|48)\s*घंटे\s*(?:के अंदर|में)'
+
+  - id: urgency_legal_action
+    category: urgency_threat
+    weight: 22
+    severity: high
+    title: "Threat of legal action or arrest"
+    explanation: "Legitimate authorities never warn of immediate arrest or court warrants over SMS or WhatsApp."
+    advice: "Do not panic or call numbers in the message. Real legal notices arrive through formal written channels."
+    patterns:
+      - '\b(?:legal action|arrest warrant|non[- ]bailable|court notice|fir\s+registered|fir\s+filed|case\s+registered|kanooni karwai|giraftari)\b'
+      - 'गिरफ्तारी|कानूनी\s*कार्रवाई|वारंट'
+
+  # ---------------------------------------------------------------------------
+  # 2. Credential & Remote Access Requests
+  # ---------------------------------------------------------------------------
+  - id: credential_otp_pin_cvv
+    category: credential_request
+    weight: 30
+    severity: critical
+    title: "Asks for OTP, PIN, CVV, or password"
+    explanation: "No genuine bank, UPI app, courier, or government official will ever ask you to share your OTP, UPI PIN, ATM PIN, CVV, or password."
+    advice: "Never share an OTP, PIN, or CVV with anyone—even if they claim to be from your bank or customer support."
+    patterns:
+      - '(?<!\b(?:never|do\s+not|don''t|dont|not)\s+)\b(?:share|send|enter|provide|verify|confirm|tell|submit|batao|bhejo|do|dale)\b[^.!?\n]{0,35}\b(?:otp|one time password|upi\s*pin|m\s*pin|atm\s*pin|cvv|card\s*pin|password|passcode)\b'
+      - '\b(?:otp|upi\s*pin|mpin|cvv)\b[^.!?\n]{0,25}\b(?:required|needed|mandatory|bhejo)\b'
+      - '(?:ओटीपी|पिन|सीवीवी|पासवर्ड)\s*(?:बताएं|भेजें|डालें)'
+
+  - id: credential_kyc_docs
+    category: credential_request
+    weight: 20
+    severity: high
+    title: "Requests sensitive identity numbers (Aadhaar / PAN / Card)"
+    explanation: "Scam messages often ask for Aadhaar, PAN, or full debit card details via an unverified link or chat."
+    advice: "Only submit Aadhaar or PAN details inside official bank branches or verified government portals."
+    patterns:
+      - '\b(?:share|send|upload|enter|update|submit)\b[^.!?\n]{0,35}\b(?:aadhaar|aadhar|pan\s*card|pan\s*number|debit card|credit card|card number|expiry)\b'
+      - '(?:आधार|पैन\s*कार्ड|कार्ड\s*नंबर)\s*(?:अपडेट|भेजें|डालें|शेयर)'
+
+  - id: credential_remote_access
+    category: credential_request
+    weight: 34
+    severity: critical
+    title: "Asks to share screen or install remote-access apps"
+    explanation: "Fraudsters tell victims to install AnyDesk, TeamViewer, or QuickSupport so they can watch your screen and steal banking OTPs."
+    advice: "Uninstall any screen-sharing app a stranger asked you to download and do not read out any access code."
+    patterns:
+      - '\b(?:anydesk|teamviewer|quicksupport|rustdesk|screen\s*share|share\s*(?:your\s*)?screen)\b'
+      - '\b(?:download|install)\b[^.!?\n]{0,35}\b(?:support app|apk|verification app|kyc app)\b'
+      - 'स्क्रीन\s*शेयर|एनीडेस्क'
+
+  # ---------------------------------------------------------------------------
+  # 3. Payment, UPI Collect & QR Code Tricks
+  # ---------------------------------------------------------------------------
+  - id: payment_upi_receive_trick
+    category: payment_request
+    weight: 32
+    severity: critical
+    title: "UPI 'pay or scan QR to receive money' trick"
+    explanation: "You never need to enter your UPI PIN, approve a collect request, or scan a QR code to RECEIVE money. Entering your PIN always sends money OUT of your account."
+    advice: "Decline any UPI collect request from strangers and never enter your UPI PIN to accept a refund or prize."
+    patterns:
+      - '\b(?:scan\s*(?:this\s*)?qr|qr\s*code)\b[^.!?\n]{0,40}\b(?:receive|get|claim|refund|cashback|credit|paise)\b'
+      - '\b(?:enter\s*(?:your\s*)?(?:upi\s*)?pin|approve\s*(?:the\s*)?(?:collect|payment|request))\b[^.!?\n]{0,40}\b(?:receive|get|refund|credit|claim)\b'
+      - '\b(?:pay|send)\s*(?:rs\.?|inr|₹)?\s*\d+[^.!?\n]{0,35}\b(?:to receive|to get|to unlock|for refund|refundable)\b'
+      - 'क्यूआर\s*(?:कोड\s*)?स्कैन.*(?:पैसे|रिफंड|कैशबैक)'
+
+  - id: payment_fee_or_deposit
+    category: payment_request
+    weight: 24
+    severity: high
+    title: "Asks for a registration, processing, or refundable fee"
+    explanation: "Upfront fees for prizes, loans, jobs, or parcels are a classic advance-fee scam tactic."
+    advice: "Never pay a processing fee, security deposit, or 'refundable charge' to unlock money, a parcel, or a job."
+    patterns:
+      - '\b(?:registration\s*fee|processing\s*fee|security\s*deposit|refundable\s*(?:fee|deposit|amount)|verification\s*charge|file\s*charge|clearance\s*fee|joining\s*fee|kit\s*fee|redelivery\s*fee)\b'
+      - '\b(?:gift\s*card|google\s*play\s*card|itunes\s*card|usdt|crypto\s*wallet)\b'
+      - 'रजिस्ट्रेशन\s*फीस|सिक्योरिटी\s*डिपॉजिट|प्रोसेसिंग\s*फीस'
+
+  # ---------------------------------------------------------------------------
+  # 4. Fake KYC / PAN / Bank Alerts
+  # ---------------------------------------------------------------------------
+  - id: fake_kyc_pan_update
+    category: fake_kyc
+    weight: 26
+    severity: high
+    title: "Fake KYC or PAN update alert"
+    explanation: "Fake KYC messages impersonate banks or payment wallets to lure you into entering login credentials or OTPs on a phishing site."
+    advice: "Do not click links in KYC SMS messages. Check KYC status only inside your bank's official app or branch."
+    patterns:
+      - '\b(?:update|complete|re-?verify|verify|renew)\s+(?:your\s+)?(?:e-?kyc|kyc|re-?kyc|pan)\b'
+      - '\b(?:kyc|e-?kyc|pan)\s+(?:is\s+)?(?:pending|expired|incomplete|suspended|not\s*linked|required|update)\b'
+      - '\b(?:kyc\s*update|pan\s*update|pan\s*link)\b'
+      - 'केवाईसी\s*(?:अपडेट|पेंडिंग|पूरा|एक्सपायर)'
+
+  # ---------------------------------------------------------------------------
+  # 5. Fake Delivery / Customs / India Post
+  # ---------------------------------------------------------------------------
+  - id: delivery_customs_parcel
+    category: delivery_customs
+    weight: 24
+    severity: high
+    title: "Fake parcel, delivery, or customs clearance notice"
+    explanation: "Scammers send fake India Post, FedEx, DHL, or BlueDart messages claiming your package is held and needs address confirmation or a small fee."
+    advice: "Track packages only on the courier's official website or app using your original tracking number."
+    patterns:
+      - '\b(?:parcel|package|courier|consignment|shipment|dak)\b[^.!?\n]{0,45}\b(?:held|detained|on\s*hold|seized|customs|undelivered|incomplete\s*address|redelivery|return(?:ed)?\s*to\s*warehouse)\b'
+      - '\b(?:customs\s*(?:duty|fee|clearance|charge)|redelivery\s*fee|address\s*update\s*fee)\b'
+      - '\b(?:illegal\s*items?|drugs|passport|contraband)\b[^.!?\n]{0,45}\b(?:parcel|package|courier)\b'
+      - 'पार्सल\s*(?:रुका|होल्ड|कस्टम्स)'
+
+  # ---------------------------------------------------------------------------
+  # 6. Electricity / Utility Disconnection Threat
+  # ---------------------------------------------------------------------------
+  - id: utility_disconnection_threat
+    category: utility_threat
+    weight: 28
+    severity: high
+    title: "Fake electricity, gas, or water disconnection threat"
+    explanation: "A widespread scam claims your electricity power will be disconnected tonight and tells you to call a personal mobile number."
+    advice: "Ignore personal mobile numbers in utility alerts. Verify your bill directly on your electricity provider's official app or helpline."
+    patterns:
+      - '\b(?:electricity|power|bijli|gas|water)\b[^.!?\n]{0,45}\b(?:disconnect(?:ed)?|cut\s*off|terminated|kat\s*jayegi|band\s*ho)\b'
+      - '\b(?:previous\s*month\s*bill|bill\s*(?:not\s*)?updated|unpaid\s*bill)\b[^.!?\n]{0,45}\b(?:tonight|today|pm|am|officer|contact)\b'
+      - 'बिजली\s*(?:कनेक्शन|बिल).*(?:कट|बंद|काट)'
+
+  # ---------------------------------------------------------------------------
+  # 7. Authority / "Digital Arrest" Impersonation
+  # ---------------------------------------------------------------------------
+  - id: authority_digital_arrest
+    category: authority_impersonation
+    weight: 34
+    severity: critical
+    title: "Fake police, CBI, TRAI, or 'digital arrest' threat"
+    explanation: "Indian law enforcement NEVER conducts 'digital arrest' or interrogations over WhatsApp/Skype video calls, and never demands money to clear your name."
+    advice: "Hang up or block immediately. Call 1930 or visit your local police station if you feel threatened."
+    patterns:
+      - '\b(?:digital\s*arrest|video\s*call\s*investigation|skype\s*statement|stay\s*on\s*video)\b'
+      - '\b(?:trai|cbi|ncb|ed\b|cyber\s*crime\s*(?:cell|department)|supreme\s*court|narcotics|customs\s*officer|mumbai\s*police|delhi\s*police)\b[^.!?\n]{0,55}\b(?:aadhaar|number\s*(?:will\s*be\s*)?disconnected|money\s*laundering|warrant|arrest|case|illegal)\b'
+      - 'डिजिटल\s*अरेस्ट|सीबीआई|पुलिस\s*जांच'
+
+  # ---------------------------------------------------------------------------
+  # 8. Prize, Lottery & Cashback Scams
+  # ---------------------------------------------------------------------------
+  - id: prize_lottery_win
+    category: prize_lottery
+    weight: 26
+    severity: high
+    title: "Fake lottery, KBC prize, or surprise cashback claim"
+    explanation: "Unsolicited messages claiming you won a KBC lottery, lucky draw, or big cashback without participating are fraudulent."
+    advice: "Do not click claim links or pay taxes/fees to collect a prize you never entered."
+    patterns:
+      - '\b(?:kbc\s*lottery|whatsapp\s*lottery|lucky\s*draw|bumper\s*prize|congratulations[!,\s]+you\s*(?:have\s*)?won|won\s*(?:rs\.?|inr|₹)?\s*[\d,]+\s*(?:lakh|crore)?)\b'
+      - '\b(?:claim\s*(?:your\s*)?(?:prize|reward|cashback|gift|voucher)|free\s*iphone)\b'
+      - 'लॉटरी\s*(?:जीती|लगी)|बधाई\s*हो.*(?:लाख|करोड़|इनाम)'
+
+  # ---------------------------------------------------------------------------
+  # 9. Job & Internship Scams (Task scams, Telegram recruiters, fee for offer)
+  # ---------------------------------------------------------------------------
+  - id: job_internship_red_flags
+    category: job_internship_scam
+    weight: 26
+    severity: high
+    title: "Suspicious work-from-home, task, or paid-internship offer"
+    explanation: "Fake job/internship scams promise unrealistic daily pay for liking videos or reviewing products, recruit solely via Telegram/WhatsApp with no interview, or demand a fee."
+    advice: "Never pay for an internship or offer letter, and avoid 'like & subscribe' prepaid task schemes on Telegram."
+    patterns:
+      - '\b(?:work\s*from\s*home|part[- ]?time\s*job|online\s*job|daily\s*income|ghar\s*baithe)\b[^.!?\n]{0,50}\b(?:earn|income|salary|stipend|kamao)?\s*(?:rs\.?|inr|₹)?\s*\d{3,6}\s*(?:/|per)?\s*(?:day|daily|task|hr|hour)\b'
+      - '\b(?:like\s*(?:and|&)\s*subscribe|youtube\s*task|google\s*map\s*review|prepaid\s*task|telegram\s*task|rating\s*task)\b'
+      - '\b(?:no\s*interview|direct\s*joining|guaranteed\s*(?:job|placement|internship)|offer\s*letter\s*fee|training\s*kit\s*fee)\b'
+      - '\b(?:hr|recruiter|manager)\b[^.!?\n]{0,40}\b(?:message\s*on\s*telegram|join\s*telegram|whatsapp\s*only|@gmail\.com|@yahoo\.com)\b'
+      - 'घर\s*बैठे\s*(?:कमाएं|नौकरी)|रोजाना\s*\d+'
+
+  # ---------------------------------------------------------------------------
+  # 10. Investment & Crypto / Stock Tip Scams
+  # ---------------------------------------------------------------------------
+  - id: investment_guaranteed_returns
+    category: investment_scam
+    weight: 26
+    severity: high
+    title: "Promises guaranteed returns or VIP trading groups"
+    explanation: "No legitimate investment guarantees daily profits or doubles your money. Fraudsters lure people into fake trading apps via WhatsApp/Telegram VIP groups."
+    advice: "Verify investment advisors on SEBI's official website and avoid WhatsApp/Telegram stock-tip groups."
+    patterns:
+      - '\b(?:guaranteed\s*(?:return|profit|income)|double\s*your\s*money|100%\s*profit|risk[- ]?free\s*profit|vip\s*(?:trading|signal|stock)\s*group|institutional\s*account)\b'
+      - '\b(?:daily\s*\d+%\s*return|paisa\s*double)\b'
+
+  # ---------------------------------------------------------------------------
+  # 11. Personal Mobile Contact Posing as Official Support
+  # ---------------------------------------------------------------------------
+  - id: sender_personal_number_support
+    category: impersonation
+    weight: 18
+    severity: medium
+    title: "Asks to call a personal 10-digit mobile number for official support"
+    explanation: "Banks, electricity boards, and couriers use official shortcodes or toll-free numbers—not personal 10-digit mobile numbers in SMS messages."
+    advice: "Use only the official customer care number printed on the back of your bank card or official website."
+    patterns:
+      - '\b(?:call|contact|whatsapp)\b[^.!?\n]{0,35}(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)'
+
+  # ---------------------------------------------------------------------------
+  # 12. Positive / Legitimacy Signals (Negative Weights)
+  # ---------------------------------------------------------------------------
+  - id: legit_never_share_otp_notice
+    category: legitimacy_signal
+    weight: -22
+    severity: positive
+    title: "Contains standard bank safety warning ('Never share OTP')"
+    explanation: "Legitimate bank alerts remind customers never to share OTPs or PINs with anyone, including bank staff."
+    advice: "Even if a message looks genuine, verify transactions in your official banking app."
+    patterns:
+      - '\b(?:never|do\s*not|don''t)\s+share\s+(?:this\s+|your\s+)?(?:otp|pin|cvv|password)\s+(?:with\s+)?anyone\b'
+      - '\b(?:bank\s+never\s+asks|never\s+ask\s+for\s+otp|valid\s+for\s+\d+\s+min(?:ute)?s)\b'
+      - 'ओटीपी\s*किसी\s*(?:के\s*साथ\s*)?शेयर\s*न\s*करें'
+
+  - id: legit_standard_txn_alert
+    category: legitimacy_signal
+    weight: -15
+    severity: positive
+    title: "Standard transaction notification without asking for action"
+    explanation: "Normal debit/credit SMS notifications simply inform you of a transaction and do not pressure you to click an external link."
+    advice: "If you did not authorize the transaction, call your bank's official helpline on your card."
+    patterns:
+      - '\b(?:a/c|acct|account)\s*(?:x+|\*+)\d{3,4}\s+(?:is\s+)?(?:debited|credited)\s+(?:by|with|for)\s+(?:rs\.?|inr|₹)\s*[\d,]+'
+      - '\bavail(?:able)?\s+bal(?:ance)?\s*(?:is|:)?\s*(?:rs\.?|inr|₹)\s*[\d,]+'
