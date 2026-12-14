@@ -31,8 +31,9 @@ jobs:
       - name: Type-check (mypy)
         run: mypy app
 
-      - name: Train ML model & run tests with 80%+ coverage on analysis/core
+      - name: Generate synthetic data, train ML model, and run tests (80%+ coverage)
         run: |
+          python -m ml.generate_data
           python -m ml.train
           pytest --cov=app.analysis --cov=app.core --cov-fail-under=80 --cov-report=term-missing
 
