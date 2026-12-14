@@ -1,0 +1,163 @@
+# Protected Indian & global brands commonly impersonated in Indian scams.
+# Exact matches on official_domains (and their subdomains) are treated as safe for this signal.
+
+brands:
+  - id: sbi
+    name: "State Bank of India (SBI)"
+    keywords: ["sbi", "onlinesbi", "yono", "statebank"]
+    official_domains: ["sbi.co.in", "onlinesbi.sbi", "sbi.bank.in", "sbicard.com"]
+
+  - id: hdfc
+    name: "HDFC Bank"
+    keywords: ["hdfc", "hdfcbank"]
+    official_domains: ["hdfcbank.com", "hdfc.com", "hdfcbank.bank.in"]
+
+  - id: icici
+    name: "ICICI Bank"
+    keywords: ["icici", "icicibank"]
+    official_domains: ["icicibank.com", "icicidirect.com"]
+
+  - id: axis
+    name: "Axis Bank"
+    keywords: ["axisbank"]
+    official_domains: ["axisbank.com", "axis.bank.in"]
+
+  - id: kotak
+    name: "Kotak Mahindra Bank"
+    keywords: ["kotak", "kotakbank"]
+    official_domains: ["kotak.com", "kotakbank.com"]
+
+  - id: pnb
+    name: "Punjab National Bank (PNB)"
+    keywords: ["pnbindia", "pnbnetbanking"]
+    official_domains: ["pnbindia.in", "netpnb.com"]
+
+  - id: bob
+    name: "Bank of Baroda"
+    keywords: ["bankofbaroda", "bobibanking"]
+    official_domains: ["bankofbaroda.in"]
+
+  - id: canara
+    name: "Canara Bank"
+    keywords: ["canarabank"]
+    official_domains: ["canarabank.com"]
+
+  - id: paytm
+    name: "Paytm"
+    keywords: ["paytm"]
+    official_domains: ["paytm.com", "paytmpayments.com"]
+
+  - id: phonepe
+    name: "PhonePe"
+    keywords: ["phonepe"]
+    official_domains: ["phonepe.com"]
+
+  - id: gpay
+    name: "Google Pay"
+    keywords: ["googlepay", "gpay"]
+    official_domains: ["pay.google.com", "google.com", "google.co.in"]
+
+  - id: bhim
+    name: "BHIM / NPCI"
+    keywords: ["bhimupi", "npci"]
+    official_domains: ["bhimupi.org.in", "npci.org.in"]
+
+  - id: indiapost
+    name: "India Post"
+    keywords: ["indiapost", "daksevak"]
+    official_domains: ["indiapost.gov.in"]
+
+  - id: bluedart
+    name: "Blue Dart"
+    keywords: ["bluedart"]
+    official_domains: ["bluedart.com"]
+
+  - id: delhivery
+    name: "Delhivery"
+    keywords: ["delhivery"]
+    official_domains: ["delhivery.com"]
+
+  - id: dtdc
+    name: "DTDC"
+    keywords: ["dtdc"]
+    official_domains: ["dtdc.in", "dtdc.com"]
+
+  - id: fedex
+    name: "FedEx"
+    keywords: ["fedex"]
+    official_domains: ["fedex.com"]
+
+  - id: dhl
+    name: "DHL"
+    keywords: ["dhl"]
+    official_domains: ["dhl.com", "dhl.co.in"]
+
+  - id: amazon
+    name: "Amazon"
+    keywords: ["amazon", "amzn"]
+    official_domains: ["amazon.in", "amazon.com", "amzn.to", "amzn.in"]
+
+  - id: flipkart
+    name: "Flipkart"
+    keywords: ["flipkart"]
+    official_domains: ["flipkart.com"]
+
+  - id: jio
+    name: "Reliance Jio"
+    keywords: ["myjio", "jiopay", "jiomart"]
+    official_domains: ["jio.com", "jiomart.com"]
+
+  - id: airtel
+    name: "Airtel"
+    keywords: ["airtel"]
+    official_domains: ["airtel.in", "airtel.com"]
+
+  - id: vi
+    name: "Vi (Vodafone Idea)"
+    keywords: ["myvi", "vodafoneidea"]
+    official_domains: ["myvi.in"]
+
+  - id: uidai
+    name: "UIDAI / Aadhaar"
+    keywords: ["uidai", "aadhaar", "aadhar"]
+    official_domains: ["uidai.gov.in"]
+
+  - id: incometax
+    name: "Income Tax India"
+    keywords: ["incometax", "efiling"]
+    official_domains: ["incometax.gov.in", "incometaxindia.gov.in"]
+
+  - id: irctc
+    name: "IRCTC"
+    keywords: ["irctc"]
+    official_domains: ["irctc.co.in"]
+
+  - id: epfo
+    name: "EPFO"
+    keywords: ["epfo", "epfindia"]
+    official_domains: ["epfindia.gov.in"]
+
+  - id: parivahan
+    name: "Parivahan / mParivahan"
+    keywords: ["parivahan", "echallan"]
+    official_domains: ["parivahan.gov.in", "echallan.parivahan.gov.in"]
+
+  - id: cybercrime
+    name: "National Cybercrime Portal"
+    keywords: ["cybercrime"]
+    official_domains: ["cybercrime.gov.in"]
+
+  - id: tcs
+    name: "TCS"
+    keywords: ["tcs", "tcsion"]
+    official_domains: ["tcs.com", "tcsion.com"]
+
+  - id: infosys
+    name: "Infosys"
+    keywords: ["infosys"]
+    official_domains: ["infosys.com"]
+
+  - id: wipro
+    name: "Wipro"
+    keywords: ["wipro"]
+    official_domains: ["wipro.com"]
